@@ -1,0 +1,10 @@
+# Free 15-minute scheduler (Vercel Hobby crons are daily-only). Set repo secrets APP_URL and CRON_SECRET.
+name: scheduler
+on:
+  schedule: [{ cron: "*/15 * * * *" }]
+  workflow_dispatch:
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS -m 120 -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" "${{ secrets.APP_URL }}/api/cron/tick"
